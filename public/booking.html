@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Book Your Stay | Grand Palace</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+  <h1 class="logo">🏨 Grand Palace</h1>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="booking.html" class="active">Book Now</a></li>
+  </ul>
+</nav>
+
+<!-- BOOKING SECTION -->
+<section class="booking-section">
+  <h2>Book Your Stay</h2>
+
+  <div class="booking-container">
+
+    <!-- FORM -->
+    <form id="bookingForm">
+  <input type="text" id="name" placeholder="Full Name" required>
+  <input type="email" id="email" placeholder="Email Address" required>
+
+  <div class="row">
+    <input type="date" id="checkInDate" required>
+    <input type="date" id="checkOutDate" required>
+  </div>
+
+  <select id="roomType">
+    <option value="Standard">Standard Room</option>
+    <option value="Deluxe">Deluxe Room</option>
+    <option value="Suite">Suite</option>
+  </select>
+
+ <input
+  type="number"
+  id="guests"
+  placeholder="Number of Guests"
+  min="1"
+  required
+>
+
+  <div class="total-box">
+    Total Price: <span id="totalCost">$0</span>
+  </div>
+
+  <button type="submit" class="btn-primary" id="submitBtn">
+    Confirm Booking
+  </button>
+</form>
+
+    </div>
+
+    <!-- BOOKINGS LIST -->
+    <div class="booking-list">
+      <h3>Recent Bookings</h3>
+      <ul id="bookingsList"></ul>
+    </div>
+
+  </div>
+</section>
+
+</body>
+<script src="script.js"></script>
+</html>
