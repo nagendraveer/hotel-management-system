@@ -10,9 +10,10 @@ app.use(cors());
 app.use(express.json());              // <-- MUST BE HERE
 app.use(express.static("public"));    // <-- MUST BE HERE
 
-mongoose.connect("mongodb://127.0.0.1:27017/hotelDB")
-  .then(() => console.log("Connected to MongoDB"))
-  .catch(err => console.error(err));
+mongoose.connect(process.env.MONGO_URI)
+  .then(() => console.log("MongoDB Connected"))
+  .catch(err => console.log(err));
+
 
 const bookingRoutes = require("./routes/bookings");
 app.use("/api/bookings", bookingRoutes);
